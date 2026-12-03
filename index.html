@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Found!</title>
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: monospace;
+      text-align: center;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    img {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      image-rendering: pixelated;
+      display: block;
+      margin-bottom: 28px;
+    }
+    button {
+      background: #d82800;
+      color: #fff;
+      border: 3px solid #fff;
+      padding: 16px 28px;
+      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body onclick="playSecret()">
+  <img src="cave.png" alt="It's dangerous to go alone! Take this.">
+  <button onclick="playSecret()">🔊 TAP FOR SECRET</button>
+  <audio id="sfx" src="LOZ_Secret.wav" preload="auto"></audio>
+
+  <script>
+    function playSecret() {
+      const audio = document.getElementById('sfx');
+      audio.currentTime = 0;
+      audio.play();
+    }
+  </script>
+</body>
+</html>
